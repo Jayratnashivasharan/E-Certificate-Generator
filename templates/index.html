@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Certificate Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container fade-in">
+    <div class="form-section">
+      <h1>🎓 E-Certificate Generator</h1>
+      <p>Enter your details to generate a personalized event certificate.</p>
+
+      <form id="certForm">
+        <label>Participant Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label>Event Name</label>
+        <input type="text" id="event" placeholder="Enter event name" required>
+
+        <label>Date</label>
+        <input type="date" id="date">
+
+        <button type="submit" class="btn">Generate Certificate</button>
+      </form>
+
+      <p id="status"></p>
+    </div>
+
+    <div class="preview-section">
+      <h2>Preview</h2>
+      <div id="preview" class="preview-box">Your certificate will appear here.</div>
+      <a id="downloadBtn" class="btn disabled" download="certificate.png">Download Certificate</a>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
